@@ -25,9 +25,14 @@ export const useCatBreedData = () => {
         queryKey: ['BreedData'],
         queryFn: async () => {
             const response = await fetch(
-                'https://api.thecatapi.com/v1/breeds'
+                'https://api.thecatapi.com/v1/breeds', {
+                    header: {
+                        'x-api-key': 'live_wrii2HnPUk0q7wxLd8FjMgygNJt2nzRfyouYMznsofTRBIoPpbpXkRgDsy7GsA42'
+                    }
+                }
             )
-            return await response.json()
+            const result = await response.json()
+            return result
         }
     })
 
@@ -48,13 +53,32 @@ export const useBreedImages = ({breedId}) => {
                 }
             )
             const result = await response.json()
-            console.log(`https://api.thecatapi.com/v1/images/search?breed_ids=${breedId}`)
-            console.log(result)
             return result
         }
     })
 
     return {
         data, isLoading, error, isFetching
+    }
+}
+
+export const useBreedRefImages = ({refId}) => {
+    const { data, isLoading, error, isFetching } = useQuery({
+        queryKey: ['BreedRefImages', refId],
+        queryFn: async () => {
+            const response = await fetch(
+                `https://api.thecatapi.com/v1/images/${refId}`,{
+                    header: {
+                        'x-api-key': 'live_wrii2HnPUk0q7wxLd8FjMgygNJt2nzRfyouYMznsofTRBIoPpbpXkRgDsy7GsA42'
+                    }
+                }
+            )
+            const result = await response.json()
+            return result
+        }
+    })
+
+    return {
+        data: data?.url
     }
 }

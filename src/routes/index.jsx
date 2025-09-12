@@ -1,19 +1,18 @@
 import { createBrowserRouter } from "react-router";
-import HomePage from "../HomePage";
-import CatBreedImages from "../CatBreedImages";
+import HomePage from "../components/HomePage";
+import CatBreedImages from "../components/CatBreedImages";
+import BreedDetailsPage from "../components/BreedDetailsPage";
 
 
 const router = createBrowserRouter([
     {
         path: '/',
         element: <HomePage />,
-        children: [
-            {
-                path: '/catimages',
-                element: <CatBreedImages />
-            }
-        ]
     },
+    {
+        path: '/breed/:breedId',
+        element: <BreedDetailsPage />
+    }
     // {
     //     path: '/catimages',
     //     element: <CatImages />
