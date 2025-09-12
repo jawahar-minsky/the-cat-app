@@ -1,10 +1,10 @@
-import { infiniteQueryOptions } from "@tanstack/react-query"
-import { useBreedImages, useCatAPIData } from "./hooks/useQueryAPI"
-import ImageCard from "./components"
 import { useOutletContext } from "react-router"
+import { useBreedImages } from "../hooks/useQueryAPI"
+import ImageCard from "../Elements/ImageCard"
 
-const CatRandomImages = () => {
-    const { data:catData, isLoading, error, isFetching } = useCatAPIData()
+const CatBreedImages = ({breed}) => {
+    // const breed = useOutletContext()
+    const { data:catData, isLoading, error, isFetching } = useBreedImages({breedId: breed})
     if (isLoading) return <p>Loading... </p>
     if (isFetching) return <p>Updating...</p>
     if (error) return <p>An error has occured: + {error.message}</p>
@@ -29,4 +29,4 @@ const CatRandomImages = () => {
     )
 }
 
-export default CatRandomImages
+export default CatBreedImages

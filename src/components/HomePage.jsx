@@ -1,5 +1,5 @@
 import { Outlet } from "react-router"
-import { useCatBreedData } from "./hooks/useQueryAPI"
+import { useCatBreedData } from "../hooks/useQueryAPI"
 import { useState } from "react"
 import CatRandomImages from "./CatRandomImages"
 import CatBreedImages from "./CatBreedImages"
@@ -16,12 +16,14 @@ const HomePage = () => {
     const handleChange = (e) => {
         setSelectedBreed(e.target.options[e.target.selectedIndex].id)
         setValue(e.target.value)
+        setIsChecked(false)
     }
 
     const handleCheckbox = (e) => {
         setIsChecked(e.target.checked)
+        setSelectedBreed()
+        setValue()
     }
-    console.log(selectedBreed)
     return (
         <div className='w-100vw'>
             <h1 className="font-bold text-8xl/loose text-center">The Cat Page</h1>
@@ -70,7 +72,7 @@ const HomePage = () => {
                     <CatBreedImages
                       breed= {selectedBreed}
                     />
-                :<CatRandomImages />}
+                :isChecked?<p>Showing Breeds</p>:<CatRandomImages />}
             </div>     
         </div>
     )
