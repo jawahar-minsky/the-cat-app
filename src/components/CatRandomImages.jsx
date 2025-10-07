@@ -1,7 +1,4 @@
-import { infiniteQueryOptions } from "@tanstack/react-query"
-import { useBreedImages, useCatAPIData } from "../hooks/useQueryAPI"
-import ImageCard from "../Elements/ImageCard"
-import { useOutletContext } from "react-router"
+import { useCatAPIData } from "../hooks/useQueryAPI"
 import catLoading from '../assets/cat-loading-2.gif'
 import catError from "../assets/cat-error-page.jpg"
 
@@ -13,19 +10,20 @@ const CatRandomImages = () => {
     if (catData) {
         console.log(catData)
     }
-    // else {
-    //     const { data:catData, isLoading, error, isFetching } = useCatAPIData()
-    // }
-    // if (isLoading) return <p>Loading... </p>
-    // if (isFetching) return <p>Updating...</p>
-    // if (error) return <p>An error has occured: + {error.message}</p>
+
     return (
-        <div className='flex flex-row flex-wrap gap-16 pt-8 px-auto bg-amber-100 justify-around'>
+        <div className={`columns-1 sm:columns-2 md:columns-3 gap-4 p-4 bg-img-bg align-center`}>
         {catData?.map(info => (
-            <ImageCard
+            <div
               key={info.id}
-              url={info.url}
-            />
+              className='break-inside-avoid rounded-xl mx-auto mb-4'
+            >
+                <img
+                className="w-full object-contain rounded-xl"
+                src={info.url}
+                alt={ info.alt || 'No image' }
+                />
+            </div>
         ))}
         </div>
     )

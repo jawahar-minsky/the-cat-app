@@ -12,7 +12,9 @@ export const useCatAPIData = () => {
                 }
             )
             return await response.json()
-        }
+        },
+        staleTime: 1000 * 60 * 60,
+        retry: 2
     })
 
     return { 

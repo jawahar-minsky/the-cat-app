@@ -34,7 +34,6 @@ const HomePage = () => {
     }
     return (
         <div className='w-100vw'>
-            {/* <div className="relative mx-auto"> */}
             <h1 className='relative z-10 text-center text-6xl sm:text-6xl md:text-8xl font-bold leading-30 sm:leading-30 md:leading-48'>
                 The{' '}
                 <span className='relative inline-block overflow-clip'>
@@ -48,24 +47,11 @@ const HomePage = () => {
                 </span>
                 at Page
             </h1>
-            {/* </div> */}
-                
-                {/* <img
-                    className='absolute z-5 w-2xs -top-15 left-137 m-auto object-center'
-                    src={catGif}
-                />
-               
-                <h1
-                    className="font-bold z-100 text-8xl/loose text-center bg-no-repeat bg-center h-1/3"
-                >
-                    The Cat Page
-                </h1>
-            </div> */}
-            
-            <div className='w-full h-fit sm:pr-8 bg-amber-800 content-center'>
+
+            <div className='w-full h-fit bg-card-bg content-center'>
                 <div className="w-full flex flex-col sm:flex-row justify-around items-center my-4">
                     <label
-                      className="mr-2 text-white"
+                      className='text-text-clr font-bold text-xl'
                       htmlFor="filter"
                     >
                         Filter by Breed:
@@ -73,7 +59,7 @@ const HomePage = () => {
                           id='filter'
                           value={value}
                           onChange={handleChange}
-                          className='cursor-pointer mx-4 bg-amber-950 rounded-2xl p-2.5 w-fit border-r-12 border-transparent'
+                          className='cursor-pointer mx-4 bg-option-bg rounded-2xl p-2.5 w-fit border-r-12 border-transparent'
                         >
                             <option value=''>Select Breed</option>
                             {breedData?.map(breed => (
@@ -94,10 +80,10 @@ const HomePage = () => {
                               checked={isChecked}
                               onChange={handleCheckbox}
                             />
-                            <div className="absolute cursor-pointer inset-0 bg-amber-100 transition duration-300 peer-checked:bg-amber-950 rounded-full"></div>
-                            <div className="absolute cursor-pointer left-1 bottom-1 h-6 w-6 bg-white duration-300 transform peer-checked:translate-x-8 rounded-full"></div>
+                            <div className='absolute cursor-pointer inset-0 bg-img-bg transition duration-300 peer-checked:bg-option-bg rounded-full'></div>
+                            <div className='absolute cursor-pointer left-1 bottom-1 h-6 w-6 bg-black duration-300 transform peer-checked:translate-x-8 rounded-full'></div>
                         </label>
-                        <span className='ml-4 text-white'>Show Breed</span>
+                        <span className='ml-4 text-text-clr font-bold text-xl'>Show Breed</span>
                     </div>
                 </div>
             </div>

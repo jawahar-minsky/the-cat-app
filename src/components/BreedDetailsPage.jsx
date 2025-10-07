@@ -1,9 +1,11 @@
 import { useParams } from "react-router"
 import { useBreedRefImages, useCatBreedData } from "../hooks/useQueryAPI"
-import { useMemo } from "react"
+import { useEffect, useMemo, useRef } from "react"
 import CatBreedImages from "./CatBreedImages"
+import MyHorizontalScrollComponent from './horizontalScroll'
 
 const BreedDetailsPage = () => {
+    const scrollRef = useRef(null)
     const { breedId } = useParams()
     const { data:breedData, isLoading, error, isFetching } = useCatBreedData()
     const refUrl = useMemo(() => {
@@ -14,6 +16,19 @@ const BreedDetailsPage = () => {
         return ref?.reference_image_id
     },[breedData])
     const { data:breedUrl } = useBreedRefImages({refId:refUrl})
+    useEffect(() => {
+        const element = scrollRef.current;
+        if (element) {
+            const onWheel = (e) => {
+                if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+                    e.preventDefault();
+                    element.scrollLeft += e.deltaY;
+                }
+            };
+            element.addEventListener('wheel', onWheel);
+            return () => element.removeEventListener('wheel', onWheel);
+        }
+    }, []);
     const breed = breedData?.filter(info => info.id===breedId)[0]
     
     
@@ -26,11 +41,11 @@ const BreedDetailsPage = () => {
     //console.log(breed)
     console.log(breedUrl)
     return (
-        <div className='bg-amber-100'>
-            <div className="font-bold text-6xl/loose text-center bg-amber-800 text-white">{breed.name}</div>
+        <div className='bg-img-bg'>
+            <div className='font-bold text-6xl/loose text-center bg-option-bg text-text-clr'>{breed.name}</div>
             <div className='w-full h-full p-4'>
                 <div className='flex flex-col sm:flex-row'>
-                    <div className='w-full md:w-250 h-inherit m-4 p-4 bg-amber-800 rounded-xl'>
+                    <div className={`w-full md:w-250 h-inherit m-4 p-4 bg-card-bg rounded-xl`}>
                         <div>
                             <img
                               className='w-full h-full rounded-xl'
@@ -56,7 +71,7 @@ const BreedDetailsPage = () => {
                         <div><span className='font-bold'>Hairless?:</span><span> {breed.hairless==1?'Yes':'No'}</span></div>
                     </div>
                 </div>
-                <CatBreedImages
+                <MyHorizontalScrollComponent
                   breed={breed.id}
                 />
             </div>
