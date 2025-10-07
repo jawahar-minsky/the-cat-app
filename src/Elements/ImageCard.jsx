@@ -14,7 +14,7 @@ const ImageCard = ({url, alt, showName=false, name, breedId, refId}) => {
         <>
             {showName ? (
                 <Link to={`/breed/${breedId}`}>
-                    <div className="w-60 h-80 p-2.5 bg-amber-800 rounded-xl">
+                    <div className={`w-60 h-80 p-2.5 bg-card-bg rounded-xl hover:shadow-2xl hover:-translate-y-4.5`}>
                         <div className={`w-fit max-w-60 h-${h} rounded-xl flex-1 items-center justify-center-safe mx-auto`}>
                             <img
                             className="max-h-60 w-full max-w-60 object-contain rounded-xl"
@@ -31,7 +31,7 @@ const ImageCard = ({url, alt, showName=false, name, breedId, refId}) => {
                     </div>
                 </Link>
                 ):(
-                    <div className="w-60 h-80 p-2.5 bg-amber-800 rounded-xl">
+                    <div className={`w-60 h-80 p-2.5 bg-card-bg rounded-xl`}>
                         <div className={`w-fit max-w-55 h-${h} max-h-75 rounded-xl flex-1 items-center justify-center-safe mx-auto`}>
                             <img
                             className="max-h-75 w-full max-w-55 object-contain rounded-xl"

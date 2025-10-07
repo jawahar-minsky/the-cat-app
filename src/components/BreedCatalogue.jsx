@@ -45,7 +45,7 @@ const BreedCatalogue = ({breedData}) => {
     },[])  
 
     return (
-        <div className='flex flex-row flex-wrap gap-16 p-8 bg-amber-100 justify-around'>
+        <div className={`flex flex-row flex-wrap gap-16 p-8 bg-img-bg justify-around`}>
         {breedData.map((info, index) => (
             <ImageCard
               key={info.id}

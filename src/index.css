@@ -1,1 +1,15 @@
 @import "tailwindcss";
+
+:root {
+    --img-bg: #F2F0EA;
+    --card-bg: #FF78AC;
+    --option-bg: #A8D5E3;
+    --text-color: black;
+}
+
+@theme inline {
+    --color-img-bg: var(--img-bg);
+    --color-card-bg: var(--card-bg);
+    --color-option-bg: var(--option-bg);
+    --color-text-clr: var(--text-color);
+}
